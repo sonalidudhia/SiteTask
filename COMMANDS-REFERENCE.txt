@@ -1,0 +1,279 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    COMPOSER COMMANDS REFERENCE CARD                        ║
+║                        Code Quality Tools Setup                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+AVAILABLE COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. CODE FORMATTING
+   ├─ composer lint
+   │  └─ Auto-fixes all code style issues
+   │     Time: 5-10 seconds
+   │     Files: All PHP files in app/ and tests/
+   │     Action: Modifies files directly ⚠️
+   │
+   └─ composer lint:check
+      └─ Shows what needs fixing (no changes)
+         Time: 5-10 seconds
+         Files: All PHP files
+         Action: Read-only 🔍
+
+2. TYPE SAFETY
+   ├─ composer analyse
+   │  └─ Checks for type errors (Level 6)
+   │     Time: 5-10 seconds
+   │     Output: Lists type issues
+   │     Action: Read-only 🔍
+   │
+   └─ composer analyse:baseline
+      └─ Generate baseline to ignore known issues
+         Time: 2 seconds
+         Output: Creates phpstan-baseline.neon
+         Action: Generates file 📝
+
+3. TESTING
+   ├─ composer test
+   │  └─ Run all tests (unit + feature)
+   │     Time: Varies (10-30 seconds)
+   │     Output: Test results
+   │     Action: Read-only 🔍
+   │
+   ├─ composer test:unit
+   │  └─ Run unit tests only
+   │     Time: Varies
+   │     Output: Unit test results
+   │     Action: Read-only 🔍
+   │
+   └─ composer test:feature
+      └─ Run feature tests only
+         Time: Varies
+         Output: Feature test results
+         Action: Read-only 🔍
+
+4. COMBINED CHECKS
+   ├─ composer quality
+   │  └─ Complete check: lint → analyse → test
+   │     Order: 1. Check formatting
+   │           2. Check types
+   │           3. Run tests
+   │     Time: 20-30 seconds
+   │     Output: Full report
+   │     Action: Fails if any issues found ❌
+   │
+   └─ composer fix
+      └─ Auto-fix + test
+         Order: 1. Fix formatting
+                2. Run tests
+         Time: 15-30 seconds
+         Output: Fixed files + test results
+         Action: Modifies files + runs tests ⚠️
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+QUICK REFERENCE TABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Command                    Purpose                     Time    Modifies?
+─────────────────────────  ───────────────────────────  ─────   ──────────
+composer lint              Fix code style              10s     Yes ✏️
+composer lint:check        Check code style            10s     No 🔍
+composer analyse           Check type safety           10s     No 🔍
+composer analyse:baseline  Generate baseline file      2s      Yes ✏️
+composer test              Run all tests               20s     No 🔍
+composer test:unit         Unit tests only             10s     No 🔍
+composer test:feature      Feature tests only          10s     No 🔍
+composer quality           Full check (3 tools)        30s     No 🔍
+composer fix               Auto-fix + test             30s     Yes ✏️
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DAILY WORKFLOW EXAMPLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before Code Review:
+  $ composer quality    ← Shows all issues
+  $ composer lint       ← Auto-fix them
+  $ composer test       ← Verify tests pass
+
+Before Commit:
+  $ composer lint:check     ← Check formatting
+  $ composer analyse        ← Check types
+  $ composer test:unit      ← Quick unit test
+
+Before Deployment:
+  $ composer quality        ← Full check
+  $ composer analyse        ← No type errors?
+  $ composer test           ← All tests pass?
+
+Quick Fix Everything:
+  $ composer fix            ← Fix + test in one command
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMMON SCENARIOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Scenario 1: "I want to fix everything"
+  $ composer lint           ← Auto-fix all formatting
+  $ composer test           ← Run tests to verify
+
+Scenario 2: "I just want to check, don't touch my code"
+  $ composer quality        ← Full read-only check
+  $ composer lint:check     ← Just formatting check
+  $ composer analyse        ← Just type checking
+
+Scenario 3: "I'm in a hurry, give me the essentials"
+  $ composer lint:check     ← Any style issues?
+  $ composer analyse        ← Any type errors?
+
+Scenario 4: "I want to understand what's broken"
+  $ composer quality        ← See all issues
+  (Read the output carefully)
+
+Scenario 5: "I want to follow best practices"
+  $ composer quality        ← Full check
+  $ composer lint           ← Auto-fix
+  $ composer test           ← Verify
+  (This is the recommended workflow)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+EXPECTED OUTPUTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+composer lint
+  Output: (mostly silent, shows files changed)
+  Exit: 0 (success)
+
+composer lint:check
+  Output: JSON format listing files with issues
+  Exit: 1 (if issues found) / 0 (if clean)
+
+composer analyse
+  Output: List of type issues with line numbers
+  Exit: 0 (no issues) / 1 (issues found)
+
+composer quality
+  Output: Three separate reports:
+    1. Lint check results
+    2. PHPStan analysis results
+    3. Test results
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: "composer lint not working"
+Solution: $ composer dump-autoload
+         $ composer lint
+
+Problem: "PHPStan says 'Undefined method' for Eloquent"
+Solution: This is normal for Eloquent relationships
+         Add return type hints to relationships
+         See: CODE_QUALITY.md
+
+Problem: "Tests are failing after composer lint"
+Solution: Run: $ composer test
+         Fix actual code issues, not formatting
+
+Problem: "I accidentally modified files"
+Solution: $ git checkout .    ← Undo all changes
+         $ composer lint    ← Try again
+
+Problem: "composer quality is taking too long"
+Solution: Run individual commands:
+         $ composer lint:check
+         $ composer analyse
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ENVIRONMENT REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ PHP 8.2+
+✅ Composer installed
+✅ Laravel Framework 12+
+✅ PHPUnit 11.5+ (for tests)
+
+Verify your setup:
+  $ php --version          ← Should show 8.2+
+  $ composer --version     ← Should show Composer 2+
+  $ ./vendor/bin/pint --version        ← Should show 1.27.0
+  $ ./vendor/bin/phpstan --version     ← Should show 2.1.33
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DOCUMENTATION REFERENCES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Quick Start:
+  $ cat QUICK_START.md              ← TL;DR version
+
+Full Guide:
+  $ cat CODE_QUALITY.md             ← Complete guidelines
+
+Setup Details:
+  $ cat SETUP_COMPLETE.md           ← Installation info
+
+Overview:
+  $ cat README-CODE-QUALITY.md      ← Big picture
+
+This Reference Card:
+  $ cat COMMANDS-REFERENCE.txt      ← You are here
+
+Installation Log:
+  $ cat INSTALL_LOG.txt             ← What was installed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TIPS & TRICKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 Tip 1: Check before you lint
+  $ composer lint:check      ← See what will be changed
+  $ composer lint            ← Then fix it
+
+💡 Tip 2: Combine with git
+  $ git add .
+  $ composer quality         ← Verify before commit
+  $ git commit -m "message"
+
+💡 Tip 3: Quick validation in CI
+  $ composer lint:check      ← Read-only check
+  $ composer analyse         ← Type checking
+  (Don't modify files in CI)
+
+💡 Tip 4: Use fix for quick cleanup
+  $ composer fix             ← Better than lint alone
+  (Also runs tests to verify)
+
+💡 Tip 5: Generate baseline for known issues
+  $ composer analyse:baseline    ← Create phpstan-baseline.neon
+  (Useful for handling legacy code)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NEXT STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ready to proceed?
+
+1. Try the tools:
+   $ composer quality         ← See current state
+
+2. Auto-fix code:
+   $ composer lint            ← Fix formatting
+
+3. Ready for type safety?
+   Let me know when ready for Phase 2!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Saved to: COMMANDS-REFERENCE.txt
+Print this out or save it for quick reference!
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    Happy Code Quality Checking! 🎉                         ║
+╚════════════════════════════════════════════════════════════════════════════╝

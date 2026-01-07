@@ -1,0 +1,19 @@
+parameters:
+    level: 6
+    paths:
+        - app
+        - tests
+    excludePaths:
+        - '*/vendor'
+        - '*/node_modules'
+        - '*/.git'
+        - '*/storage'
+        - '*/bootstrap/cache'
+    bootstrapFiles:
+        - bootstrap/app.php
+    treatPhpDocTypesAsCertain: true
+    ignoreErrors:
+        - '#Unknown builtin class#'
+        - '#Call to an undefined method Illuminate#'
+        - '#Property .* has no typehint specified#'
+        - '#Offset .* does not exist on#'
