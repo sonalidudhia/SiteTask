@@ -34,7 +34,7 @@ class ProjectPolicy
         }
 
         // Worker can view project if they have at least one task assigned in it
-        if (! $user->is_admin && ! $user->isObserver()) {
+        if ($user->isWorker()) {
             return $project->tasks()->where('user_id', $user->id)->exists();
         }
 

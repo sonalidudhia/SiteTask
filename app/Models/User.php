@@ -5,11 +5,16 @@ declare(strict_types=1);
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+/**
+ * @mixin Builder<self>
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
@@ -59,21 +64,41 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Get all projects created by this user.
+     *
+     * @return HasMany<Project>
+     */
     public function projects(): HasMany
     {
         return $this->hasMany(Project::class);
     }
 
+    /**
+     * Get all tasks assigned to this user.
+     *
+     * @return HasMany<Task>
+     */
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class);
     }
 
-    public function createdByAdmin()
+    /**
+     * Get the admin who created this user.
+     *
+     * @return BelongsTo<User>
+     */
+    public function createdByAdmin(): BelongsTo
     {
         return $this->belongsTo(User::class, 'admin_id');
     }
 
+    /**
+     * Get all workers managed by this admin.
+     *
+     * @return HasMany<User>
+     */
     public function workers(): HasMany
     {
         return $this->hasMany(User::class, 'admin_id');
@@ -81,8 +106,10 @@ class User extends Authenticatable
 
     /**
      * Get only workers (not observers) managed by this admin.
+     *
+     * @return \Illuminate\Database\Eloquent\Collection<int, User>
      */
-    public function getWorkersOnly()
+    public function getWorkersOnly(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->workers()->where('role', 'worker')->get();
     }
